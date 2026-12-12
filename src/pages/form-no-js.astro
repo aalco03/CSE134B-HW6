@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="HTML Form | Alejandro Alcocer"
+  description="Form written in pure HTML."
+  current="form-no-js"
+>
+  <h1>Pure HTML Form</h1>
+  <p>The no-JavaScript baseline of a progressive-enhancement pair: validation and submission rely only on native HTML constraints (<code>required</code>, <code>type="email"</code>, <code>minlength</code>). Compare it with the <a href="/form-with-js.html">JavaScript-enhanced version</a>.</p>
+
+  <div>
+    <form action="https://httpbin.org/post" method="POST" class="flex-form">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="user" autocomplete="name" minlength="1" maxlength="100" placeholder="Enter your full name here..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="user_email" autocomplete="email" placeholder="Enter your well-formatted email (including an '@') here..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_comment">Leave us a comment:</label>
+        <textarea id="user_comment" name="comment" rows="4" cols="50" placeholder="Comments go here..." minlength="10" maxlength="1000" required></textarea>
+      </div>
+      <input type="hidden" id="bot" name="possible_bot" value="true">
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</Base>

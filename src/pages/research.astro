@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('research')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const groups = [
+  { key: 'current', heading: 'Current Research' },
+  { key: 'project', heading: 'Projects' },
+  { key: 'past', heading: 'Some Previous Meanderings' },
+] as const;
+---
+<Base
+  title="Research & Projects | Alejandro Alcocer"
+  description="Research and projects by Alejandro Alcocer: Lab for Emerging Intelligence, OpenUsage, Tijuana Road Safety, and student ventures."
+  current="research"
+>
+  <h1>Research &amp; Projects</h1>
+  <p>My research so far has been quite eclectic, but they all tie back to my interest in understanding human behavior, and how we might be able to synthesize it into machinery.</p>
+
+  {groups.map((group) => {
+    const groupEntries = entries.filter((e) => e.data.category === group.key);
+    if (groupEntries.length === 0) return null;
+    return (
+      <section>
+        <h2>{group.heading}</h2>
+        <ul class="entry-list">
+          {groupEntries.map((entry) => (
+            <li>
+              <article>
+                {entry.data.logo && (
+                  <img src={entry.data.logo} alt={entry.data.logoAlt ?? ''} width="64" height="64">
+                )}
+                <h3><a href={`/research/${entry.id}.html`}>{entry.data.title}</a></h3>
+                <p><span>{[entry.data.role, entry.data.dates].filter(Boolean).join(' · ')}</span></p>
+                <p>{entry.data.summary}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>

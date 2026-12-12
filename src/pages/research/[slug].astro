@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base
+  title={`${d.title} | Alejandro Alcocer`}
+  description={d.summary}
+  current="research"
+>
+  <p><a href="/research.html">&larr; Back to Research &amp; Projects</a></p>
+
+  <article>
+    {d.logo && <img src={d.logo} alt={d.logoAlt ?? ''} width="102" height="65">}
+    <h1>{d.title}</h1>
+    {(d.role || d.dates) && (
+      <p><span>{[d.role, d.dates].filter(Boolean).join(' · ')}</span></p>
+    )}
+    {d.status && (
+      <p>
+        <label for="entry-status">{d.status.label}</label>
+        <progress id="entry-status" max="100" value={d.status.value}>{d.status.value}%</progress>
+      </p>
+    )}
+
+    <Content />
+
+    {d.links && d.links.length > 0 && (
+      <ul>
+        {d.links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</Base>

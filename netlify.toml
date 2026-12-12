@@ -1,0 +1,4 @@
+# Lets Netlify (or any host that reads it) build the site straight from the repo.
+[build]
+  command = "npm run build"
+  publish = "dist"

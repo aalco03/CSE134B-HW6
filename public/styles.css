@@ -1,0 +1,133 @@
+header {
+  border-bottom: 1px solid;
+}
+
+footer {
+  border-top: 1px solid;
+}
+
+/* Custom element #1: <work-card>*/
+work-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 12rem;
+  margin: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid;
+}
+
+work-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flex-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group:has(input:required, textarea:required) label::after {
+  font-size: small;
+  content: " required";
+  color: rgb(228, 6, 6);
+  font-weight: bold;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid rgb(228, 6, 6);
+  border-left-width: 6px;
+}
+
+.error-msg:empty {
+  margin: 0;
+}
+
+.error-msg:not(:empty)::before {
+  content: "! ";
+  color: rgb(228, 6, 6);
+}
+
+/* Same border width in every state so validation styling never shifts the layout */
+.flex-form input, .flex-form textarea {
+  border: 2px solid var(--color-border);
+}
+
+/* Only after the user edits a field or tries to submit, so empty fields aren't errors on load.
+   Dashed vs solid gives a cue that doesn't depend on color. */
+.flex-form input:user-invalid, .flex-form textarea:user-invalid {
+  border-style: dashed;
+  border-color: var(--color-error);
+}
+
+.flex-form input:user-valid, .flex-form textarea:user-valid {
+  border-color: var(--color-valid);
+}
+
+/* Character count styling once the comment is near the limit */
+.near-limit #comment-count,
+.near-limit #comment-warning {
+  font-weight: bold;
+}
+
+.near-limit #comment-count {
+  text-decoration: underline wavy var(--color-error);
+  text-underline-offset: 4px;
+}
+
+alejandros-element {
+  --joke-background: var(--color-control-bg, white);
+  --joke-text: var(--color-text, black);
+  --joke-border: var(--color-border, black);
+}
+
+alejandros-element {
+  display: block;
+  background-color:  var(--joke-background, white);
+  color: var(--joke-text, black);
+  border: 2px solid var(--joke-border, black);
+  padding: 1rem;
+}
+
+/* Custom element #3: <research-papers> (live OpenAlex feed) */
+research-papers {
+  --paper-background: var(--color-control-bg, white);
+  --paper-text: var(--color-text, black);
+  --paper-border: var(--color-border, black);
+}
+
+research-papers {
+  display: block;
+  background-color: var(--paper-background, white);
+  color: var(--paper-text, black);
+  border: 2px solid var(--paper-border, black);
+  padding: 1rem;
+}
+
+research-papers .paper-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+research-papers .paper-list li {
+  margin-block: 0.75rem;
+}
+
+research-papers .paper-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.9em;
+}
+
+research-papers button {
+  margin-top: 0.5rem;
+}
+

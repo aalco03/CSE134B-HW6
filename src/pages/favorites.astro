@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Favorite Works | Alejandro Alcocer"
+  description="Books, papers, and other works that have shaped Alejandro Alcocer's perspective."
+  current="favorites"
+>
+  <h1>Favorite Works</h1>
+  <p>Books, papers, and anything else I've found inspiring.</p>
+
+  <section>
+    <h2>Books</h2>
+    <div class="book-grid">
+      <work-card>
+        <img src="/images/TheMindsI.jpg" alt="Cover of The Mind's I" width="316" height="475">
+        <h3>The Mind's I</h3>
+        <p>Douglas Hofstadter and Daniel Dennett</p>
+        <p><a href="https://en.wikipedia.org/wiki/The_Mind%27s_I"><img src="/images/link.png" alt="" width="16" height="16"> Wikipedia</a></p>
+      </work-card>
+      <work-card>
+        <img src="/images/TheProphet.jpg" alt="Cover of The Prophet" width="667" height="1000">
+        <h3>The Prophet</h3>
+        <p>Kahlil Gibran</p>
+        <p><a href="https://en.wikipedia.org/wiki/The_Prophet_(book)"><img src="/images/link.png" alt="" width="16" height="16"> Wikipedia</a></p>
+      </work-card>
+      <work-card>
+        <img src="/images/TOCBBM.jpg" alt="Cover of The Origin of Consciousness in the Breakdown of the Bicameral Mind" width="258" height="387">
+        <h3>The Origin of Consciousness in the Breakdown of the Bicameral Mind</h3>
+        <p>Julian Jaynes</p>
+        <p><a href="https://en.wikipedia.org/wiki/The_Origin_of_Consciousness_in_the_Breakdown_of_the_Bicameral_Mind"><img src="/images/link.png" alt="" width="16" height="16"> Wikipedia</a></p>
+      </work-card>
+      <work-card>
+        <img src="/images/TheStranger.jpg" alt="Cover of The Stranger" width="648" height="1000">
+        <h3>The Stranger</h3>
+        <p>Albert Camus</p>
+        <p><a href="https://en.wikipedia.org/wiki/The_Stranger_(Camus_novel)"><img src="/images/link.png" alt="" width="16" height="16"> Wikipedia</a></p>
+      </work-card>
+      <work-card>
+        <img src="/images/GodelsProof.jpg" alt="Cover of Gödel's Proof" width="400" height="555">
+        <h3>Gödel's Proof</h3>
+        <p>Ernest Nagel and James R. Newman</p>
+        <p><a href="https://www.amazon.com/dp/B000JVEJQG?lv=shuf&channelId=500&plpRedirect=mhFallback"><img src="/images/link.png" alt="" width="16" height="16"> Amazon Synposis</a></p>
+      </work-card>
+      <work-card>
+        <h3>Cat's Cradle (Mud Poem)</h3>
+        <p>Kurt Vonnegut Jr.</p>
+        <p><a href="https://www.goodreads.com/quotes/58990-god-made-mud-god-got-lonesome-so-god-said-to"><img src="/images/link.png" alt="" width="16" height="16"> Goodreads</a></p>
+      </work-card>
+    </div>
+  </section>
+
+  <section>
+    <h2>Papers &amp; Essays</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2006.08381">DreamCoder</a>, Kevin Ellis et al.</li>
+      <li><a href="https://already-clean.goodfire.com/">Neural Networks Are Already Clean</a>, Nick Cammarata</li>
+    </ul>
+  </section>
+</Base>

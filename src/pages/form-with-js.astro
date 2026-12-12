@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Javascript-Enhanced Form | Alejandro Alcocer"
+  description="Form written with JavaScript enhancements."
+  current="form-with-js"
+>
+  <script is:inline defer src="/scripts/form.js" slot="head"></script>
+
+  <h1>Javascript-Enhanced Form</h1>
+  <p>The enhanced half of the pair: JavaScript takes over validation, surfaces live error and character-count messages, and records attempts, while the native HTML constraints still work if scripting fails. See the <a href="/form-no-js.html">pure HTML version</a> for the baseline.</p>
+
+  <section>
+    <form id="user-form" action="https://httpbin.org/post" method="POST" class="flex-form">
+      <div class="form-group">
+        <label for="user_name">Name:</label>
+        <input type="text" id="user_name" name="name" autocomplete="name" minlength="1" maxlength="100" placeholder="Enter your full name here..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_email">Email:</label>
+        <input type="email" id="user_email" name="email" autocomplete="email" placeholder="Enter your well-formatted email (including an '@') here..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_comment">Leave us a comment:</label>
+        <textarea id="user_comment" name="comment" rows="4" cols="50" placeholder="Comments go here..." minlength="10" maxlength="1000" aria-describedby="comment-info comment-warning user_comment-error" required></textarea>
+      </div>
+
+      <div class="message-area" id="error-area" hidden>
+        <h2 id="error-heading">Errors</h2>
+        <div aria-live="polite">
+          <p id="user_name-error" class="error-msg"></p>
+          <p id="user_email-error" class="error-msg"></p>
+          <p id="user_comment-error" class="error-msg"></p>
+        </div>
+      </div>
+
+      <div class="message-area" id="info-area" hidden>
+        <h2 id="info-heading">Comment length</h2>
+        <p id="comment-info"><span id="comment-count"></span> Minimum 10 characters.</p>
+        <p id="comment-warning" aria-live="polite"></p>
+      </div>
+      <input type="hidden" id="bot" name="possible_bot" value="true">
+      <input type="hidden" id="form-errors" name="form-errors">
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+</Base>

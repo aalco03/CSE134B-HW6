@@ -1,0 +1,65 @@
+---
+// Shared site layout. Every page renders through this file, so editing the
+// header, navigation, or footer here changes every deployed page at once.
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Key of the current page, used to mark the active nav link. */
+  current?: string;
+}
+
+const {
+  title,
+  description = 'Alejandro Alcocer: AI research interests, writing, projects, and the works that shaped me.',
+  current,
+} = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/writing.html', label: 'Writing', key: 'writing' },
+  { href: '/research.html', label: 'Research & Projects', key: 'research' },
+  { href: '/favorites.html', label: 'Favorite Works', key: 'favorites' },
+  { href: '/experiments.html', label: 'Experiments', key: 'experiments' },
+  { href: '/form-no-js.html', label: 'HTML Form', key: 'form-no-js' },
+  { href: '/form-with-js.html', label: 'JS Form', key: 'form-with-js' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/template.css">
+  <script is:inline src="/scripts/theme.js"></script>
+  <slot name="head" />
+</head>
+<body>
+  <div class="page-container">
+    <header>
+      <p><a href="/">Alejandro Alcocer</a></p>
+      <nav aria-label="Primary">
+        {navItems.map((item, i) => (
+          <Fragment>
+            {i > 0 && <span aria-hidden="true">|</span>}
+            <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+          </Fragment>
+        ))}
+      </nav>
+
+      <button type="button" id="theme-toggle" hidden>Switch to dark mode</button>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+  </div>
+</body>
+</html>
